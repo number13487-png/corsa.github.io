@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT‑CRAFTEL | Custom PC Build Service ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #fff;
+            background-color: #0a0a0a;
+            overflow-x: hidden;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0, 242, 254, 0.3);
+            z-index: 100;
+        }
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 50%, #ff00ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px rgba(0, 242, 254, 0.5);
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: #fff;
+            font-weight: 500;
+            position: relative;
+            padding: 0.3rem 0;
+            transition: color 0.3s;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00f2fe, #ff00ff);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        /* Hero section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 2rem 80px;
+            position: relative;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 242, 254, 0.1) 0%, rgba(10, 10, 10, 1) 70%);
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(0deg, rgba(0, 242, 254, 0.05) 0px, transparent 2px, transparent 40px, rgba(0, 242, 254, 0.05) 42px),
+                        repeating-linear-gradient(90deg, rgba(0, 242, 254, 0.05) 0px, transparent 2px, transparent 40px, rgba(0, 242, 254, 0.05) 42px);
+            animation: gridMove 20s linear infinite;
+        }
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(40px, 40px); }
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+        }
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 30%, #ff00ff 70%, #ff6b9d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 60px rgba(0, 242, 254, 0.5);
+        }
+        .subtitle {
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+        .emoji-large {
+            font-size: 2.5rem;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .tagline {
+            font-size: 1.4rem;
+            margin: 1.5rem 0;
+            opacity: 0.8;
+        }
+        .price-badge {
+            display: inline-block;
+            font-size: 2rem;
+            font-weight: 600;
+            padding: 1rem 2rem;
+            margin-top: 1rem;
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.2) 0%, rgba(255, 0, 255, 0.2) 100%);
+            border: 2px solid;
+            border-image: linear-gradient(135deg, #00f2fe, #ff00ff) 1;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.3);
+        }
+        .cta-button {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 1.2rem 3rem;
+            border-radius: 40px;
+            background: linear-gradient(135deg, #00f2fe 0%, #ff00ff 100%);
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.4);
+        }
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: width 0.6s, height 0.6s;
+        }
+        .cta-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 0, 255, 0.5);
+        }
+        /* Sections */
+        section {
+            padding: 100px 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        h2 {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #00f2fe 0%, #ff00ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Features */
+        .features {
+            background: linear-gradient(180deg, #0a0a0a 0%, #1a0a1a 100%);
+            padding-bottom: 60px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            position: relative;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            border-color: rgba(255, 0, 255, 0.5);
+            box-shadow: 0 15px 40px rgba(0, 242, 254, 0.3);
+        }
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 0 15px rgba(0, 242, 254, 0.5));
+            animation: bounce 2s ease-in-out infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .feature-card h3 {
+            font-size: 1.5rem;
+            color: #00f2fe;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        .feature-card p {
+            font-size: 1rem;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+        .beginner-badge {
+            margin-top: 3rem;
+            padding: 2rem;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 140, 0, 0.2) 100%);
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            text-align: center;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+        .beginner-badge h3 {
+            font-size: 1.8rem;
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        .beginner-badge p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        /* Services */
+        .services {
+            background: #0a0a0a;
+        }
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .service-card {
+            padding: 2.5rem;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.1) 0%, rgba(255, 0, 255, 0.1) 100%);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 20px;
+            padding: 2px;
+            background: linear-gradient(135deg, #00f2fe, #ff00ff);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .service-card:hover::before {
+            opacity: 1;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 242, 254, 0.3);
+        }
+        .service-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .service-card p {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+        /* About */
+        .about {
+            background: linear-gradient(180deg, #1a0a1a 0%, #0a0a0a 100%);
+        }
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .about-content p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+        .experience-badge {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #00f2fe 0%, #ff00ff 100%);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.4);
+        }
+        /* Founder / Owner section */
+        .owner {
+            background: #0a0a0a;
+            text-align: center;
+        }
+        .owner-info {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .owner-info h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #00f2fe;
+        }
+        .owner-info p {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+        .owner-contact {
+            margin-top: 1.5rem;
+            text-align: left;
+        }
+        .owner-contact p {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .owner-contact a {
+            color: #00f2fe;
+            text-decoration: underline;
+        }
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            transition: background 0.3s, transform 0.3s;
+        }
+        .social-links a:hover {
+            background: rgba(0, 242, 254, 0.2);
+            transform: translateY(-3px);
+        }
+        .social-links span {
+            font-size: 1.3rem;
+        }
+        /* Contact */
+        .contact {
+            background: radial-gradient(circle at 50% 50%, rgba(0, 242, 254, 0.15) 0%, #0a0a0a 70%);
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .contact-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(0, 242, 254, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 242, 254, 0.3);
+            border-color: rgba(255, 0, 255, 0.5);
+        }
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .contact-card h3 {
+            font-size: 1.3rem;
+            color: #00f2fe;
+            margin-bottom: 0.5rem;
+        }
+        .contact-card a {
+            font-size: 1rem;
+            color: #fff;
+            word-break: break-all;
+            transition: color 0.3s;
+        }
+        .contact-card a:hover {
+            color: #00f2fe;
+        }
+        .cta-contact {
+            text-align: center;
+            margin-top: 3rem;
+        }
+        .cta-contact p {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+        footer {
+            background: #000;
+            text-align: center;
+            padding: 2rem 1rem;
+            border-top: 1px solid rgba(0, 242, 254, 0.3);
+        }
+        footer p {
+            font-size: 1rem;
+            opacity: 0.7;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .subtitle { font-size: 1.4rem; }
+            h2 { font-size: 2.5rem; }
+            .price-badge { font-size: 1.6rem; padding: 0.8rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">IT‑CRAFTEL</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Why Choose Us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#owner">Founder</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>IT‑CRAFTEL</h1>
+            <div class="subtitle">Custom PC Build Service <span class="emoji-large">🖥️</span></div>
+            <p class="tagline">From parts selection to build – complete support!</p>
+            <div class="price-badge">💰 $900 – $2,700</div>
+            <a href="https://lin.ee/m85RlAE" class="cta-button" target="_blank">Get Started Now ✨</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2>Why Choose Us</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔰</div>
+                <h3>Beginner Friendly</h3>
+                <p>First time building a PC? No worries! We'll guide you through every step with care and expertise.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚙️</div>
+                <h3>Complete Support</h3>
+                <p>From selecting the perfect parts to final assembly and testing, we handle everything for you.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📦</div>
+                <h3>Nationwide Shipping</h3>
+                <p>Secure packaging and delivery to anywhere in the country. Your dream PC comes to you!</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚗</div>
+                <h3>On‑Site Service</h3>
+                <p>Need hands‑on help? We offer on‑site assembly and installation at your location.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3>Warranty Included</h3>
+                <p>All parts come with manufacturer warranties. Build with confidence and peace of mind.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3>After‑Sales Support</h3>
+                <p>Questions after your build? Reach out anytime via DM – we're here to help!</p>
+            </div>
+        </div>
+        <div class="beginner-badge">
+            <h3>🔰 Perfect for Beginners</h3>
+            <p>4 years of PC building experience – trusted by first‑timers and enthusiasts alike</p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2>Our Services</h2>
+        <div class="service-grid">
+            <div class="service-card">
+                <h3>🖥️ Desktop PC</h3>
+                <p>Gaming rigs to workstations – fully customized to your needs</p>
+            </div>
+            <div class="service-card">
+                <h3>💻 Laptop Custom</h3>
+                <p>Laptop upgrades and customization services available</p>
+            </div>
+            <div class="service-card">
+                <h3>🎯 Parts Consultation</h3>
+                <p>Expert advice on the best components for your budget and goals</p>
+            </div>
+            <div class="service-card">
+                <h3>🔧 Build Service</h3>
+                <p>Professional assembly with meticulous attention to detail</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2>About IT‑CRAFTEL</h2>
+        <div class="about-content">
+            <p>IT‑CRAFTEL is your trusted build‑to‑order PC service, bringing the joy of custom‑built computers to everyone.</p>
+            <p>With budgets ranging from $900 to $2,700, we create the perfect machine for your needs – whether it's for gaming, content creation, or professional work.</p>
+            <div class="experience-badge">⭐ 4 Years Building Experience</div>
+        </div>
+    </section>
+
+    <!-- Founder / Owner Section -->
+    <section class="owner" id="owner">
+        <h2>Meet the Founder</h2>
+        <div class="owner-info">
+            <h3>TaIra Ikegami</h3>
+            <p>Taira Ikegami is the founder of IT‑CRAFTEL. Based in Japan, he has over four years of experience building custom PCs for beginners and enthusiasts alike. He believes everyone deserves a machine tailored to their needs and budget.</p>
+            <div class="owner-contact">
+                <p><strong>Phone:</strong> <a href="tel:07013863146">070‑1386‑3146</a></p>
+                <p><strong>Email:</strong> <a href="mailto:number13487@gmail.com">number13487@gmail.com</a></p>
+            </div>
+            <div class="social-links">
+                <a href="https://www.instagram.com/taira_custom_pc?igsh=MTA2ZGJobDgyMzQ5Mg%3D%3D&utm_source=qr" target="_blank"><span>📸</span> taira_custom_pc</a>
+                <a href="https://www.instagram.com/tairaikegami.aerial?igsh=bXQ0eDd4MXdzZmw2&utm_source=qr" target="_blank"><span>📸</span> tairaikegami.aerial</a>
+                <a href="https://www.instagram.com/tcu_it_craftel.taira?igsh=NnFsZWwyamwyYWZi&utm_source=qr" target="_blank"><span>📸</span> tcu_it_craftel.taira</a>
+                <a href="https://qr-official.line.me/gs/M_511qbweg_GW.png?oat_content=qr" target="_blank"><span>💬</span> LINE QR Code</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2>Get in Touch</h2>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-icon">📧</div>
+                <h3>Email</h3>
+                <a href="mailto:number13487@gmail.com">number13487@gmail.com</a>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">📞</div>
+                <h3>Phone</h3>
+                <a href="tel:07013863146">070‑1386‑3146</a>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">📸</div>
+                <h3>Instagram</h3>
+                <a href="https://www.instagram.com/taira_custom_pc?igsh=MTA2ZGJobDgyMzQ5Mg%3D%3D&utm_source=qr" target="_blank">@taira_custom_pc</a><br>
+                <a href="https://www.instagram.com/tairaikegami.aerial?igsh=bXQ0eDd4MXdzZmw2&utm_source=qr" target="_blank">@tairaikegami.aerial</a><br>
+                <a href="https://www.instagram.com/tcu_it_craftel.taira?igsh=NnFsZWwyamwyYWZi&utm_source=qr" target="_blank">@tcu_it_craftel.taira</a>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">💬</div>
+                <h3>LINE</h3>
+                <a href="https://qr-official.line.me/gs/M_511qbweg_GW.png?oat_content=qr" target="_blank">Scan QR Code</a>
+            </div>
+        </div>
+        <div class="cta-contact">
+            <p>From consultation to after‑sales support – we're here for you every step of the way!</p>
+            <a href="https://lin.ee/m85RlAE" class="cta-button" target="_blank">Message Us Now 🚀</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 IT‑CRAFTEL. All rights reserved.</p>
+        <p>Custom PC Build Service | BTO Specialist</p>
+    </footer>
+</body>
+</html>
